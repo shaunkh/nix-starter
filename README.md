@@ -82,8 +82,22 @@ home-manager.users.alice.imports = [
 
 **d. Set your Git identity** in `users/darwin/programs/git.nix` (marked `# CHANGE ME`).
 
-**e. Intel Mac?** In `modules/darwin/nix.nix`, change
-`nixpkgs.hostPlatform = "aarch64-darwin";` to `"x86_64-darwin"`.
+**e. Intel Mac?** Two changes, not one. `nixpkgs` here tracks `nixos-unstable`, and
+**nixpkgs 26.11 has dropped x86_64-darwin support**, so flipping the platform alone fails
+to evaluate. You also need to pin nixpkgs to the last branch that supports it:
+
+```nix
+# flake.nix
+nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+```
+
+```nix
+# modules/darwin/nix.nix
+nixpkgs.hostPlatform = "x86_64-darwin";
+```
+
+Then `nix flake update nixpkgs`. Note that 26.05 only receives security fixes until the
+end of 2026. On Apple Silicon, ignore all of this - the defaults are correct.
 
 ---
 

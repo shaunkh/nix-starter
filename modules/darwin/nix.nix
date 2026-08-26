@@ -20,6 +20,8 @@
   # For determinate nix
   nix.enable = false;
 
-  # Intel Mac? Change this to "x86_64-darwin".
+  # Intel Mac? Set this to "x86_64-darwin" AND pin the nixpkgs input to the
+  # 26.05 darwin branch in flake.nix - nixpkgs 26.11 (nixos-unstable) has
+  # dropped x86_64-darwin support entirely. See README.
   nixpkgs.hostPlatform = "aarch64-darwin";
 }
